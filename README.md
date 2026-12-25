@@ -161,3 +161,7 @@ $shiplico = new Shiplico\ShiplicoClient(
 - `locale` is the language of the problems: `en` or `fr`.
 - `maxRetries` is the number of new attempts after a network failure, an error of the server or a 429 answer that asks for 10 seconds at most. The default is 2. The creation of a webhook address is not sent again after a failure, because it could make a duplicate.
 - `httpClient` is your own PSR-18 client. Use it to set a timeout or a proxy.
+
+## Documentation
+
+The documentation of Shiplico describes each field of the API and each event of the webhooks, on the pages **API** and **Webhooks**.
