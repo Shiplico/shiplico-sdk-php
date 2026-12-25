@@ -100,3 +100,32 @@ foreach ($page->items as $order) {
     // ...
 }
 ```
+
+## Webhooks
+
+Add an address under **Webhooks** in Shiplico, or with the API. The secret is given only once:
+
+```php
+$endpoint = $shiplico->webhookEndpoints->create([
+    'url' => 'https://www.my-shop.com/shiplico',
+    'events' => [Shiplico\WebhookEvent::LABEL_CREATED],
+]);
+save($endpoint->secret);
+```
+
+On the page that receives the messages, check the signature before you trust the content:
+
+```php
+try {
+    $event = Shiplico\Webhook::constructEvent(file_get_contents('php://input'), getallheaders(), $secret);
+} catch (Shiplico\Exception\SignatureVerificationException) {
+    http_response_code(401);
+    exit;
+}
+
+if (Shiplico\WebhookEvent::LABEL_CREATED === $event->type) {
+    echo $event->data['trackingNumber'];
+}
+```
+
+The same message can arrive twice. Its `$event->id` stays the same, so save it and ignore the second one.
