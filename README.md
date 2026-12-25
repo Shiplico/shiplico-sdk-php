@@ -129,3 +129,19 @@ if (Shiplico\WebhookEvent::LABEL_CREATED === $event->type) {
 ```
 
 The same message can arrive twice. Its `$event->id` stays the same, so save it and ignore the second one.
+
+## Errors
+
+Every exception implements `Shiplico\Exception\ExceptionInterface`.
+
+| Exception | Cause |
+| --- | --- |
+| `InvalidRequestException` | A field is unknown, too long or badly written. `$violations` names the fields |
+| `AuthenticationException` | The key is missing, unknown or revoked |
+| `PermissionException` | The plan of the shop does not include the API |
+| `NotFoundException` | The shop has no such order, parcel or address |
+| `ConflictException` | The order cannot change any more, or the shop has too many webhook addresses |
+| `RateLimitException` | The shop made more than 600 calls in one minute. `$retryAfter` gives the seconds to wait |
+| `ApiErrorException` | Another error of the API. It is also the parent of the exceptions above |
+| `ApiConnectionException` | The API did not answer |
+| `SignatureVerificationException` | A webhook does not come from Shiplico, or it is too old |
