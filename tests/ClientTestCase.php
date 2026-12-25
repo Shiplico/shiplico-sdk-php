@@ -30,7 +30,7 @@ abstract class ClientTestCase extends TestCase
     {
         $this->http = new FakeHttpClient(...$answers);
 
-        return new ShiplicoClient('shiplico_test', 'https://api.example.com/', 'fr', httpClient: $this->http, sleep: function (float $seconds): void { $this->delays[] = $seconds; });
+        return new ShiplicoClient('shiplico_test', 'fr', httpClient: $this->http, baseUrl: 'https://api.example.com/', sleep: function (float $seconds): void { $this->delays[] = $seconds; });
     }
 
     /**

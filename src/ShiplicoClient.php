@@ -13,6 +13,7 @@ use Shiplico\Service\WebhookEndpointService;
 final class ShiplicoClient
 {
     public const VERSION = '0.1.0';
+    public const API_URL = 'https://api.shiplico.example';
 
     public readonly OrderService $orders;
     public readonly ParcelService $parcels;
@@ -20,19 +21,19 @@ final class ShiplicoClient
 
     /**
      * @param string                       $apiKey     the key of the shop. Keep it on your server
-     * @param string                       $baseUrl    the address of Shiplico, with "api." in front of its name
      * @param string|null                  $locale     the language of the problems: "en" or "fr"
      * @param int                          $maxRetries the number of new attempts after a failure
      * @param ClientInterface|null         $httpClient a PSR-18 client, to set a proxy or a timeout
+     * @param string                       $baseUrl    another address of the API, for your tests
      * @param (\Closure(float): void)|null $sleep      waits between two attempts
      */
     public function __construct(
         #[\SensitiveParameter]
         string $apiKey,
-        string $baseUrl,
         ?string $locale = null,
         int $maxRetries = 2,
         ?ClientInterface $httpClient = null,
+        string $baseUrl = self::API_URL,
         ?\Closure $sleep = null,
     ) {
         $api = new ApiClient($apiKey, $baseUrl, $locale, $maxRetries, $httpClient, $sleep ?? static function (float $seconds): void { usleep((int) ($seconds * 1_000_000)); });
