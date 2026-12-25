@@ -72,3 +72,18 @@ foreach ($shiplico->orders->list(['status' => Shiplico\Order::STATUS_BLOCKED]) a
 ```
 
 An order that is in a batch, has a label or is excluded cannot change: `send()` throws a `ConflictException`.
+
+## Parcels
+
+```php
+$parcels = $shiplico->parcels->list([
+    'status' => Shiplico\Parcel::STATUS_LABELLED,
+    'labelledAt' => ['after' => '2027-01-01'],
+]);
+
+foreach ($parcels as $parcel) {
+    echo $parcel->order, ' ', $parcel->trackingNumber, PHP_EOL;
+}
+```
+
+When `$parcel->simulated` is `true`, the label is a specimen: do not send its number to the buyer.
