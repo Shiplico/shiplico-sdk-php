@@ -30,10 +30,10 @@ composer require symfony/http-client nyholm/psr7
 
 ## Getting started
 
-Create a key under **API keys** in Shiplico. The address of the API is the one of Shiplico, with `api.` in front of its name.
+Create a key under **API keys** in Shiplico.
 
 ```php
-$shiplico = new Shiplico\ShiplicoClient(getenv('SHIPLICO_KEY'), getenv('SHIPLICO_API'));
+$shiplico = new Shiplico\ShiplicoClient(getenv('SHIPLICO_KEY'));
 
 $order = $shiplico->orders->send('1001', [
     'reference' => 'CMD-1001',
@@ -151,7 +151,6 @@ Every exception implements `Shiplico\Exception\ExceptionInterface`.
 ```php
 $shiplico = new Shiplico\ShiplicoClient(
     $key,
-    $address,
     locale: 'fr',
     maxRetries: 3,
     httpClient: $myPsr18Client,
@@ -175,7 +174,7 @@ vendor/bin/phpstan analyse
 vendor/bin/php-cs-fixer fix
 ```
 
-To run the examples, put your key in `SHIPLICO_KEY` and the address of the API in `SHIPLICO_API`.
+To run the examples, put your key in `SHIPLICO_KEY`.
 
 ## License
 
