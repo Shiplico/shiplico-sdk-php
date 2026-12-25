@@ -27,3 +27,34 @@ If your project has no HTTP client, add one:
 ```bash
 composer require symfony/http-client nyholm/psr7
 ```
+
+## Getting started
+
+Create a key under **API keys** in Shiplico. The address of the API is the one of Shiplico, with `api.` in front of its name.
+
+```php
+$shiplico = new Shiplico\ShiplicoClient(getenv('SHIPLICO_KEY'), getenv('SHIPLICO_API'));
+
+$order = $shiplico->orders->send('1001', [
+    'reference' => 'CMD-1001',
+    'deliveryMode' => 'Express',
+    'weight' => '1.6',
+    'weightUnit' => 'kg',
+    'recipient' => [
+        'name' => 'Alix Exemple',
+        'line1' => '1 rue des Essais',
+        'postalCode' => '76600',
+        'city' => 'Le Havre',
+        'country' => 'FR',
+        'email' => 'client@example.com',
+    ],
+]);
+
+foreach ($order->problems as $problem) {
+    echo $problem->field, ': ', $problem->action, PHP_EOL;
+}
+```
+
+Keep the key on your server. It opens the whole shop, so it must never be in a web page or in a mobile application.
+
+The [examples](examples) folder has complete files.
