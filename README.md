@@ -145,3 +145,19 @@ Every exception implements `Shiplico\Exception\ExceptionInterface`.
 | `ApiErrorException` | Another error of the API. It is also the parent of the exceptions above |
 | `ApiConnectionException` | The API did not answer |
 | `SignatureVerificationException` | A webhook does not come from Shiplico, or it is too old |
+
+## Configuration
+
+```php
+$shiplico = new Shiplico\ShiplicoClient(
+    $key,
+    $address,
+    locale: 'fr',
+    maxRetries: 3,
+    httpClient: $myPsr18Client,
+);
+```
+
+- `locale` is the language of the problems: `en` or `fr`.
+- `maxRetries` is the number of new attempts after a network failure, an error of the server or a 429 answer that asks for 10 seconds at most. The default is 2. The creation of a webhook address is not sent again after a failure, because it could make a duplicate.
+- `httpClient` is your own PSR-18 client. Use it to set a timeout or a proxy.
