@@ -15,10 +15,9 @@ The API cannot create a label: a person confirms each batch in Shiplico.
 
 ## Installation
 
-The library is not on Packagist yet, so give its address to [Composer](https://getcomposer.org/) first:
+Install the library with [Composer](https://getcomposer.org/):
 
 ```bash
-composer config repositories.shiplico vcs https://github.com/Shiplico/shiplico-sdk-php
 composer require shiplico/shiplico-sdk-php
 ```
 
