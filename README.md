@@ -18,8 +18,8 @@ The API cannot create a label: a person confirms each batch in Shiplico.
 The library is not on Packagist yet, so give its address to [Composer](https://getcomposer.org/) first:
 
 ```bash
-composer config repositories.shiplico vcs https://github.com/Shiplico/shiplico-php
-composer require shiplico/shiplico-php
+composer config repositories.shiplico vcs https://github.com/Shiplico/shiplico-sdk-php
+composer require shiplico/shiplico-sdk-php
 ```
 
 If your project has no HTTP client, add one:
