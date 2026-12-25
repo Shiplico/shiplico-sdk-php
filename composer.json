@@ -1,5 +1,5 @@
 {
-    "name": "shiplico/shiplico-php",
+    "name": "shiplico/shiplico-sdk-php",
     "description": "PHP library for the Shiplico API",
     "type": "library",
     "license": "MIT",
