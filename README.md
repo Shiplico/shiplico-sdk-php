@@ -6,3 +6,9 @@
 The Shiplico PHP library calls the API of Shiplico from an application written in PHP. It sends the orders of a shop, then reads their problems, their parcels and their tracking numbers. It also checks the signature of the webhooks.
 
 The API cannot create a label: a person confirms each batch in Shiplico.
+
+## Requirements
+
+- PHP 8.1 or later, with the `json` extension.
+- A [PSR-18](https://www.php-fig.org/psr/psr-18/) HTTP client, such as Guzzle or Symfony HttpClient. Most frameworks have one.
+- A Shiplico plan that includes the API: Pro, Business or Scale.
