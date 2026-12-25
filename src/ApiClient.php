@@ -46,7 +46,7 @@ final class ApiClient
         $request = $this->http->createRequest($method, rtrim($this->baseUrl, '/').$path)
             ->withHeader('Accept', 'application/ld+json')
             ->withHeader('Authorization', 'Bearer '.$this->apiKey)
-            ->withHeader('User-Agent', 'shiplico-php/'.ShiplicoClient::VERSION);
+            ->withHeader('User-Agent', 'shiplico-sdk-php/'.ShiplicoClient::VERSION);
         if (null !== $this->locale) {
             $request = $request->withHeader('Accept-Language', $this->locale);
         }

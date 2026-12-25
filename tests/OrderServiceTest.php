@@ -16,7 +16,7 @@ final class OrderServiceTest extends ClientTestCase
         self::assertSame('Bearer shiplico_test', $request->getHeaderLine('Authorization'));
         self::assertSame('application/ld+json', $request->getHeaderLine('Content-Type'));
         self::assertSame('fr', $request->getHeaderLine('Accept-Language'));
-        self::assertStringStartsWith('shiplico-php/', $request->getHeaderLine('User-Agent'));
+        self::assertStringStartsWith('shiplico-sdk-php/', $request->getHeaderLine('User-Agent'));
         self::assertSame('{"reference":"CMD-1001","recipient":{"city":"Orléans"}}', (string) $request->getBody());
 
         self::assertSame(Order::STATUS_BLOCKED, $order->status);
