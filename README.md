@@ -58,3 +58,17 @@ foreach ($order->problems as $problem) {
 Keep the key on your server. It opens the whole shop, so it must never be in a web page or in a mobile application.
 
 The [examples](examples) folder has complete files.
+
+## Orders
+
+`send()` creates the order, or updates it if it exists. The first argument is the identifier of the order in your shop, without a slash. You can send the same order twice: the second call changes nothing.
+
+```php
+$order = $shiplico->orders->retrieve('1001');
+
+foreach ($shiplico->orders->list(['status' => Shiplico\Order::STATUS_BLOCKED]) as $order) {
+    echo $order->reference, PHP_EOL;
+}
+```
+
+An order that is in a batch, has a label or is excluded cannot change: `send()` throws a `ConflictException`.
