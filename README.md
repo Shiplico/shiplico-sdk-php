@@ -1,7 +1,7 @@
 # Shiplico PHP library
 
-[![CI](https://github.com/Shiplico/shiplico-php/actions/workflows/ci.yml/badge.svg)](https://github.com/Shiplico/shiplico-php/actions/workflows/ci.yml)
-[![License](https://img.shields.io/github/license/Shiplico/shiplico-php)](LICENSE)
+[![CI](https://github.com/Shiplico/shiplico-sdk-php/actions/workflows/ci.yml/badge.svg)](https://github.com/Shiplico/shiplico-sdk-php/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/Shiplico/shiplico-sdk-php)](LICENSE)
 
 The Shiplico PHP library calls the API of Shiplico from an application written in PHP. It sends the orders of a shop, then reads their problems, their parcels and their tracking numbers. It also checks the signature of the webhooks.
 
