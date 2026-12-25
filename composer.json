@@ -1,0 +1,35 @@
+{
+    "name": "shiplico/shiplico-php",
+    "description": "PHP library for the Shiplico API",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["shiplico", "shipping", "labels", "parcels", "tracking", "e-commerce", "api"],
+    "authors": [{"name": "Shiplico"}],
+    "require": {
+        "php": ">=8.1",
+        "ext-json": "*",
+        "php-http/discovery": "^1.17",
+        "psr/http-client": "^1.0",
+        "psr/http-client-implementation": "^1.0",
+        "psr/http-factory": "^1.0",
+        "psr/http-factory-implementation": "^1.0",
+        "psr/http-message": "^1.1 || ^2.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.60",
+        "nyholm/psr7": "^1.8",
+        "phpstan/phpstan": "^2.0",
+        "phpunit/phpunit": "^10.5",
+        "symfony/http-client": "^6.4 || ^7.0"
+    },
+    "autoload": {
+        "psr-4": {"Shiplico\\": "src/"}
+    },
+    "autoload-dev": {
+        "psr-4": {"Shiplico\\Tests\\": "tests/"}
+    },
+    "config": {
+        "allow-plugins": {"php-http/discovery": true},
+        "sort-packages": true
+    }
+}
