@@ -165,3 +165,14 @@ $shiplico = new Shiplico\ShiplicoClient(
 ## Documentation
 
 The documentation of Shiplico describes each field of the API and each event of the webhooks, on the pages **API** and **Webhooks**.
+
+## Development
+
+```bash
+composer install
+vendor/bin/phpunit
+vendor/bin/phpstan analyse
+vendor/bin/php-cs-fixer fix
+```
+
+To run the examples, put your key in `SHIPLICO_KEY` and the address of the API in `SHIPLICO_API`.
