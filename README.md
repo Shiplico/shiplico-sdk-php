@@ -176,3 +176,7 @@ vendor/bin/php-cs-fixer fix
 ```
 
 To run the examples, put your key in `SHIPLICO_KEY` and the address of the API in `SHIPLICO_API`.
+
+## License
+
+The library is available under the [MIT License](LICENSE).
