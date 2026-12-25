@@ -1,4 +1,4 @@
-# Shiplico PHP library
+# Shiplico PHP SDK
 
 [![CI](https://github.com/Shiplico/shiplico-sdk-php/actions/workflows/ci.yml/badge.svg)](https://github.com/Shiplico/shiplico-sdk-php/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/Shiplico/shiplico-sdk-php)](LICENSE)
