@@ -5,7 +5,7 @@
  */
 require __DIR__.'/../vendor/autoload.php';
 
-$shiplico = new Shiplico\ShiplicoClient((string) getenv('SHIPLICO_KEY'), (string) getenv('SHIPLICO_API'));
+$shiplico = new Shiplico\ShiplicoClient((string) getenv('SHIPLICO_KEY'));
 
 $order = $shiplico->orders->send('1001', [
     'reference' => 'CMD-1001',

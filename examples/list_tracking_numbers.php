@@ -5,7 +5,7 @@
  */
 require __DIR__.'/../vendor/autoload.php';
 
-$shiplico = new Shiplico\ShiplicoClient((string) getenv('SHIPLICO_KEY'), (string) getenv('SHIPLICO_API'));
+$shiplico = new Shiplico\ShiplicoClient((string) getenv('SHIPLICO_KEY'));
 
 $parcels = $shiplico->parcels->list([
     'status' => Shiplico\Parcel::STATUS_LABELLED,
