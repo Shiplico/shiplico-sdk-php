@@ -3,7 +3,12 @@
 [![CI](https://github.com/Shiplico/shiplico-sdk-php/actions/workflows/ci.yml/badge.svg)](https://github.com/Shiplico/shiplico-sdk-php/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/Shiplico/shiplico-sdk-php)](LICENSE)
 
-The Shiplico PHP library calls the API of Shiplico from an application written in PHP. It sends the orders of a shop, then reads their problems, their parcels and their tracking numbers. It also checks the signature of the webhooks.
+The Shiplico PHP library calls the API of Shiplico from an application written in PHP. It covers the two parts of a delivery:
+
+- **At the checkout**: it lists the carriers of the shop, with the delay and the price for each buyer.
+- **After the payment**: it sends the orders, then reads their problems, their parcels and their tracking numbers.
+
+It also finds the pickup points and checks the signature of the webhooks.
 
 The API cannot create a label: a person confirms each batch in Shiplico.
 
@@ -57,6 +62,26 @@ foreach ($order->problems as $problem) {
 Keep the key on your server. It opens the whole shop, so it must never be in a web page or in a mobile application.
 
 The [examples](examples) folder has complete files.
+
+## Checkout
+
+The merchant chooses the delivery modes, their countries and their prices under **Delivery modes** in Shiplico. Your checkout shows the ones that go to the buyer. The weight is in grams, and the amounts are in cents.
+
+```php
+foreach ($shiplico->deliveryModes->list() as $mode) {
+    $price = $mode->priceFor(country: 'CH', weight: 800, goods: 4500, postalCode: '8001');
+    if (null !== $price) {
+        // "Express delivery", "DHL Express", "1 to 2 working days", 2990
+        echo $mode->name, $mode->carrierName, $mode->description, $price;
+    }
+}
+```
+
+`priceFor()` gives `null` when the mode does not go to the country, or when the cart is too heavy. The price is 0 when the goods reach the amount of the free delivery. The postal code tells the French overseas territories apart, because each one has its own prices. Show only the modes in the currency of the cart.
+
+Keep a copy of the list, so the checkout does not wait for the API. `json_encode()` writes a mode, and `DeliveryMode::fromArray()` reads it. The [webhook](#webhooks) `delivery_modes.updated` tells you when to read it again. When the buyer pays, send the `name` of the mode in the field `deliveryMode` of the order: Shiplico then knows the carrier and the service of the label.
+
+The price does not include the customs duties of the destination country.
 
 ## Orders
 
