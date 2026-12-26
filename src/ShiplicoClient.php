@@ -5,6 +5,7 @@ namespace Shiplico;
 use Psr\Http\Client\ClientInterface;
 use Shiplico\Service\OrderService;
 use Shiplico\Service\ParcelService;
+use Shiplico\Service\PickupPointService;
 use Shiplico\Service\WebhookEndpointService;
 
 /**
@@ -17,6 +18,7 @@ final class ShiplicoClient
 
     public readonly OrderService $orders;
     public readonly ParcelService $parcels;
+    public readonly PickupPointService $pickupPoints;
     public readonly WebhookEndpointService $webhookEndpoints;
 
     /**
@@ -40,6 +42,7 @@ final class ShiplicoClient
 
         $this->orders = new OrderService($api);
         $this->parcels = new ParcelService($api);
+        $this->pickupPoints = new PickupPointService($api);
         $this->webhookEndpoints = new WebhookEndpointService($api);
     }
 }
