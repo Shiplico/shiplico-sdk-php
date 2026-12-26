@@ -14,5 +14,5 @@ $parcels = $shiplico->parcels->list([
 ]);
 
 foreach ($parcels as $parcel) {
-    echo $parcel->order, ' ', $parcel->carrier, ' ', $parcel->trackingNumber, $parcel->simulated ? ' (specimen)' : '', \PHP_EOL;
+    echo $parcel->order, ' ', $parcel->carrierName, ' ', $parcel->trackingNumber, $parcel->simulated ? ' (specimen)' : '', \PHP_EOL;
 }
