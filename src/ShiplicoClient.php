@@ -3,6 +3,7 @@
 namespace Shiplico;
 
 use Psr\Http\Client\ClientInterface;
+use Shiplico\Service\DeliveryModeService;
 use Shiplico\Service\OrderService;
 use Shiplico\Service\ParcelService;
 use Shiplico\Service\PickupPointService;
@@ -16,6 +17,7 @@ final class ShiplicoClient
     public const VERSION = '0.1.0';
     public const API_URL = 'https://api.shiplico.example';
 
+    public readonly DeliveryModeService $deliveryModes;
     public readonly OrderService $orders;
     public readonly ParcelService $parcels;
     public readonly PickupPointService $pickupPoints;
@@ -40,6 +42,7 @@ final class ShiplicoClient
     ) {
         $api = new ApiClient($apiKey, $baseUrl, $locale, $maxRetries, $httpClient, $sleep ?? static function (float $seconds): void { usleep((int) ($seconds * 1_000_000)); });
 
+        $this->deliveryModes = new DeliveryModeService($api);
         $this->orders = new OrderService($api);
         $this->parcels = new ParcelService($api);
         $this->pickupPoints = new PickupPointService($api);
