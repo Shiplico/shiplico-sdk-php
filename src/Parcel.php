@@ -16,6 +16,7 @@ final class Parcel
 
     /**
      * @param string      $order        the identifier of the order in the shop
+     * @param string      $carrierName  the name to show to the buyer
      * @param int         $weight       in grams
      * @param string|null $trackingUrl  the page of the carrier
      * @param string|null $trackingPage the page of the shop for the buyer, when the shop has one
@@ -27,6 +28,7 @@ final class Parcel
         public readonly string $order,
         public readonly string $status,
         public readonly string $carrier,
+        public readonly string $carrierName,
         public readonly string $service,
         public readonly int $weight,
         public readonly ?string $trackingNumber,
@@ -50,6 +52,7 @@ final class Parcel
             ApiClient::identifier($data['order']),
             $data['status'],
             $data['carrier'],
+            $data['carrierName'],
             $data['service'],
             $data['weight'],
             $data['trackingNumber'] ?? null,
