@@ -12,6 +12,7 @@ final class WebhookEvent
     public const LABEL_CANCELLED = 'label.cancelled';
     public const RETURN_CREATED = 'return.created';
     public const BATCH_COMPLETED = 'batch.completed';
+    public const DELIVERY_MODES_UPDATED = 'delivery_modes.updated';
     public const PING = 'ping';
 
     /**
