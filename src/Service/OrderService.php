@@ -20,7 +20,6 @@ use Shiplico\Page;
  *     email?: string|null,
  * }
  * The prices are in cents, without the taxes. The weight is the one of one unit, in grams.
- *
  * @phpstan-type Article array{
  *     name: string,
  *     quantity?: int,
