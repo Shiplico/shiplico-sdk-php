@@ -8,7 +8,7 @@ final class OrderServiceTest extends ClientTestCase
 {
     public function testItSendsAnOrder(): void
     {
-        $order = $this->client(self::answer(self::ORDER, 201))->orders->send('shop/1001', ['reference' => 'CMD-1001', 'recipient' => ['city' => 'Orléans']]);
+        $order = $this->client(self::answer(self::ORDER, 201))->orders->send('shop/1001', ['reference' => 'CMD-1001', 'recipient' => ['city' => 'Orléans'], 'articles' => [['name' => 'Soap', 'quantity' => 2, 'unitPrice' => 650]], 'currency' => 'EUR', 'shippingPrice' => 1290]);
 
         $request = $this->http->requests[0];
         self::assertSame('PUT', $request->getMethod());
@@ -17,7 +17,7 @@ final class OrderServiceTest extends ClientTestCase
         self::assertSame('application/ld+json', $request->getHeaderLine('Content-Type'));
         self::assertSame('fr', $request->getHeaderLine('Accept-Language'));
         self::assertStringStartsWith('shiplico-sdk-php/', $request->getHeaderLine('User-Agent'));
-        self::assertSame('{"reference":"CMD-1001","recipient":{"city":"Orléans"}}', (string) $request->getBody());
+        self::assertSame('{"reference":"CMD-1001","recipient":{"city":"Orléans"},"articles":[{"name":"Soap","quantity":2,"unitPrice":650}],"currency":"EUR","shippingPrice":1290}', (string) $request->getBody());
 
         self::assertSame(Order::STATUS_BLOCKED, $order->status);
         self::assertSame(['K7M2PQ9XWA'], $order->parcels);
