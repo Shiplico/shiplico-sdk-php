@@ -14,7 +14,7 @@ use Shiplico\Service\WebhookEndpointService;
 final class ShiplicoClient
 {
     public const VERSION = '0.1.0';
-    public const API_URL = 'https://api.shiplico.com';
+    public const API_URL = 'https://api.shiplico.example';
 
     public readonly OrderService $orders;
     public readonly ParcelService $parcels;
