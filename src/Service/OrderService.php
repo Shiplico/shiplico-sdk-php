@@ -19,6 +19,17 @@ use Shiplico\Page;
  *     phone?: string|null,
  *     email?: string|null,
  * }
+ * The prices are in cents, without the taxes. The weight is the one of one unit, in grams.
+ *
+ * @phpstan-type Article array{
+ *     name: string,
+ *     quantity?: int,
+ *     unitPrice?: int,
+ *     reference?: string|null,
+ *     weight?: int|null,
+ *     hsCode?: string|null,
+ *     origin?: string|null,
+ * }
  * @phpstan-type OrderData array{
  *     reference: string,
  *     deliveryMode?: string,
@@ -29,6 +40,9 @@ use Shiplico\Page;
  *     trackingNumber?: string|null,
  *     placedAt?: string|null,
  *     recipient?: Recipient,
+ *     articles?: list<Article>,
+ *     currency?: string|null,
+ *     shippingPrice?: int|null,
  * }
  */
 final class OrderService
