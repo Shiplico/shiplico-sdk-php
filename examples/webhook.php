@@ -13,7 +13,7 @@ try {
 }
 
 // The same message can arrive twice: save $event->id and ignore the second one.
-if (Shiplico\WebhookEvent::LABEL_CREATED === $event->type && !$event->data['simulated']) {
+if (Shiplico\WebhookEvent::LABEL_CREATED === $event->type) {
     error_log($event->data['order']['reference'].' leaves with the number '.$event->data['trackingNumber']);
 }
 http_response_code(204);

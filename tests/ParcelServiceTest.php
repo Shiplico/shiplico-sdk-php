@@ -6,7 +6,7 @@ final class ParcelServiceTest extends ClientTestCase
 {
     private const PARCEL = [
         'reference' => 'K7M2PQ9XWA', 'order' => '/orders/shop%201001', 'status' => 'labelled', 'carrier' => 'ups', 'carrierName' => 'UPS', 'service' => 'ups_standard',
-        'weight' => 1600, 'trackingNumber' => '1Z999AA10123456784', 'isReturn' => false, 'simulated' => true, 'labelledAt' => '2027-01-15T10:30:00+01:00',
+        'weight' => 1600, 'trackingNumber' => '1Z999AA10123456784', 'isReturn' => false, 'labelledAt' => '2027-01-15T10:30:00+01:00',
     ];
 
     public function testItRetrievesAParcel(): void
@@ -18,7 +18,6 @@ final class ParcelServiceTest extends ClientTestCase
         self::assertSame('UPS', $parcel->carrierName);
         self::assertSame('1Z999AA10123456784', $parcel->trackingNumber);
         self::assertNull($parcel->trackingPage);
-        self::assertTrue($parcel->simulated);
     }
 
     public function testItFiltersTheParcels(): void

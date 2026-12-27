@@ -21,7 +21,6 @@ final class Parcel
      * @param string|null $trackingUrl  the page of the carrier
      * @param string|null $trackingPage the page of the shop for the buyer, when the shop has one
      * @param bool        $isReturn     the buyer sends this parcel back to the shop
-     * @param bool        $simulated    the label is a specimen: do not send its number to the buyer
      */
     public function __construct(
         public readonly string $reference,
@@ -35,7 +34,6 @@ final class Parcel
         public readonly ?string $trackingUrl,
         public readonly ?string $trackingPage,
         public readonly bool $isReturn,
-        public readonly bool $simulated,
         public readonly ?\DateTimeImmutable $labelledAt,
     ) {
     }
@@ -59,7 +57,6 @@ final class Parcel
             $data['trackingUrl'] ?? null,
             $data['trackingPage'] ?? null,
             $data['isReturn'],
-            $data['simulated'],
             isset($data['labelledAt']) ? new \DateTimeImmutable($data['labelledAt']) : null,
         );
     }

@@ -149,8 +149,6 @@ foreach ($parcels as $parcel) {
 }
 ```
 
-When `$parcel->simulated` is `true`, the label is a specimen: do not send its number to the buyer.
-
 ## Lists
 
 A `foreach` goes through all the pages and asks for them one by one. To read one page only, use its items:
