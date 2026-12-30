@@ -16,7 +16,7 @@ The API cannot create a label: a person confirms each batch in Shiplico.
 
 - PHP 8.1 or later, with the `json` extension.
 - A [PSR-18](https://www.php-fig.org/psr/psr-18/) HTTP client, such as Guzzle or Symfony HttpClient. Most frameworks have one.
-- A Shiplico plan that includes the API: Pro, Business or Scale.
+- A Shiplico account. Every plan includes the API.
 
 ## Installation
 
