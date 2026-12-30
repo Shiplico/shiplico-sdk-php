@@ -3,7 +3,7 @@
 namespace Shiplico\Exception;
 
 /**
- * The plan of the shop does not include the API.
+ * The API refuses the access.
  */
 final class PermissionException extends ApiErrorException
 {

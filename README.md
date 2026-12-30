@@ -199,7 +199,7 @@ Every exception implements `Shiplico\Exception\ExceptionInterface`.
 | --- | --- |
 | `InvalidRequestException` | A field is unknown, too long or badly written. `$violations` names the fields |
 | `AuthenticationException` | The key is missing, unknown or revoked |
-| `PermissionException` | The plan of the shop does not include the API |
+| `PermissionException` | The API refuses the access, with the status 403 |
 | `NotFoundException` | The shop has no such order, parcel or address |
 | `ConflictException` | The order cannot change any more, or the shop has too many webhook addresses |
 | `RateLimitException` | The shop made more than 600 calls in one minute. `$retryAfter` gives the seconds to wait |
